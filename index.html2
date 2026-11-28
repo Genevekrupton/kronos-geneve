@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KRONOS GENÈVE — Швейцарские часы и хронографы</title>
+  <meta name="description" content="KRONOS GENÈVE — концепт-бутик швейцарских наручных часов, хронографов и лимитированных серий с живым циферблатом и каталогом." />
+  <style>
+    :root {
+      --bg: #0b0c0e;
+      --bg-elev: #13151a;
+      --bg-card: #181b22;
+      --text: #f4f5f7;
+      --muted: #9aa0ad;
+      --gold: #d4af6a;
+      --gold-soft: rgba(212, 175, 106, 0.14);
+      --border: rgba(255, 255, 255, 0.09);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+      position: fixed;
+      width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 12, 14, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      font-size: 0.9rem;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .cart-badge {
+      background: var(--gold);
+      color: #0b0c0e;
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 56px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      line-height: 1.1;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 52ch;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #0b0c0e;
+      font-weight: 600;
+      padding: 12px 20px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      padding: 12px 18px;
+      border-radius: 12px;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    /* Live Dial */
+    .dial-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .dial {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #232833, #0e1014 75%);
+      border: 2px solid rgba(212, 175, 106, 0.45);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 0 28px rgba(0, 0, 0, 0.8);
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .dial-brand {
+      position: absolute;
+      top: 54px;
+      font-size: 0.64rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .dial-sub {
+      position: absolute;
+      bottom: 58px;
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .hand {
+      position: absolute;
+      bottom: 50%;
+      left: 50%;
+      transform-origin: 50% 100%;
+      border-radius: 999px;
+    }
+
+    .hand.hour {
+      width: 5px;
+      height: 62px;
+      margin-left: -2.5px;
+      background: var(--text);
+    }
+
+    .hand.minute {
+      width: 3.5px;
+      height: 88px;
+      margin-left: -1.75px;
+      background: var(--gold);
+    }
+
+    .hand.second {
+      width: 1.5px;
+      height: 100px;
+      margin-left: -0.75px;
+      background: #e05a47;
+    }
+
+    .center-cap {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid #0b0c0e;
+      z-index: 5;
+    }
+
+    /* Catalog */
+    section {
+      padding: 40px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .filter-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .card-cat {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-weight: 700;
+      font-size: 0.98rem;
+      white-space: nowrap;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-sm {
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    .btn-sm.ghost {
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .btn-sm.gold {
+      background: var(--gold);
+      color: #0b0c0e;
+      font-weight: 600;
+    }
+
+    /* Advantages */
+    .perks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .perk {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .perk h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: var(--gold);
+    }
+
+    .perk p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Modal */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      width: min(500px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .specs {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin: 16px 0 22px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .specs li strong {
+      color: var(--text);
+    }
+
+    .modal-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .modal-bottom .price {
+      font-size: 1.15rem;
+    }
+
+    .modal-bottom .btn-primary {
+      padding: 11px 18px;
+      font-size: 0.9rem;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 18px 0;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .note-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-align: center;
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 32px;
+      }
+
+      .hero p {
+        margin-inline: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">KRONOS GENÈVE</a>
+      <nav class="nav-links">
+        <a href="#catalog">Каталог</a>
+        <a href="#perks">Преимущества</a>
+      </nav>
+      <button class="cart-btn" id="openCartBtn" type="button">
+        <span>Резерв</span>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div>
+        <span class="eyebrow">Швейцарская точность</span>
+        <h1>Время, выверенное до секунды</h1>
+        <p>
+          Коллекция механических хронографов и классических моделей с ручной сборкой,
+          сапфировым стеклом и гарантией 5 лет.
+        </p>
+        <div class="hero-actions">
+          <a href="#catalog" class="btn-primary">Смотреть каталог</a>
+          <button class="btn-secondary" id="featuredBtn" type="button">Хит коллекции</button>
+        </div>
+      </div>
+
+      <div class="dial-wrap">
+        <div class="dial" aria-label="Живой циферблат">
+          <span class="dial-brand">Kronos Genève</span>
+          <div class="hand hour" id="hourHand"></div>
+          <div class="hand minute" id="minuteHand"></div>
+          <div class="hand second" id="secondHand"></div>
+          <div class="center-cap"></div>
+          <span class="dial-sub">Automatic</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Коллекция</span>
+          <h2>Модели в наличии</h2>
+        </div>
+        <div class="filters" id="filters">
+          <button class="filter-btn active" data-cat="all" type="button">Все</button>
+          <button class="filter-btn" data-cat="classic" type="button">Классика</button>
+          <button class="filter-btn" data-cat="chrono" type="button">Хронографы</button>
+          <button class="filter-btn" data-cat="limited" type="button">Лимитированные</button>
+        </div>
+      </div>
+      <div class="grid" id="catalogGrid"></div>
+    </section>
+
+    <section id="perks" class="container">
+      <div class="perks">
+        <div class="perk">
+          <h3>Мануфактурный калибр</h3>
+          <p>Запас хода до 72 часов и регулировка в пяти положениях.</p>
+        </div>
+        <div class="perk">
+          <h3>Сапфир с антибликом</h3>
+          <p>Стойкость к царапинам и чёткая читаемость при любом освещении.</p>
+        </div>
+        <div class="perk">
+          <h3>Сервис и гарантия</h3>
+          <p>Международная гарантия 5 лет и персональный резерв модели.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      KRONOS GENÈVE — концепт-витрина для портфолио
+    </div>
+  </footer>
+
+  <!-- Watch Modal -->
+  <div class="overlay" id="watchModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-top">
+        <div>
+          <div class="card-cat" id="modalCat"></div>
+          <h3 id="modalTitle"></h3>
+        </div>
+        <button class="close-btn" id="closeModalBtn" type="button" aria-label="Закрыть">✕</button>
+      </div>
+      <p class="card-desc" id="modalDesc"></p>
+      <ul class="specs" id="modalSpecs"></ul>
+      <div class="modal-bottom">
+        <span class="price" id="modalPrice"></span>
+        <button class="btn-primary" id="modalAddBtn" type="button">Добавить в заказ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div class="overlay" id="cartModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-top">
+        <h3>Ваш резерв</h3>
+        <button class="close-btn" id="closeCartBtn" type="button" aria-label="Закрыть">✕</button>
+      </div>
+      <div id="cartItems"></div>
+      <div class="cart-total">
+        <span>Итого:</span>
+        <span id="cartTotal">0 ₽</span>
+      </div>
+      <button class="btn-primary" style="width: 100%;" id="checkoutBtn" type="button">
+        Оформить резерв
+      </button>
+      <div class="note-box" id="checkoutNote">
+        Заявка на резерв зафиксирована (демо-режим витрины).
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const watches = [
+      {
+        id: "heritage-39",
+        name: "Heritage 39",
+        cat: "classic",
+        catLabel: "Классика",
+        price: 340000,
+        desc: "Тонкий корпус из стали 316L и циферблат глубокого графита для строгого стиля.",
+        caliber: "KG-01 Автомат",
+        reserve: "68 часов",
+        water: "50 м (5 ATM)",
+        caseSize: "39 мм"
+      },
+      {
+        id: "chronograph-gt",
+        name: "Chronograph GT",
+        cat: "chrono",
+        catLabel: "Хронографы",
+        price: 490000,
+        desc: "Тахиметрическая шкала и мгновенный сброс хронографа для динамичного ритма.",
+        caliber: "KG-04 Хронограф",
+        reserve: "72 часа",
+        water: "100 м (10 ATM)",
+        caseSize: "41 мм"
+      },
+      {
+        id: "atelier-gold",
+        name: "Atelier Gold",
+        cat: "limited",
+        catLabel: "Лимитированные",
+        price: 780000,
+        desc: "Лимитированная серия с акцентами из 18-каратного золота и прозрачной задней крышкой.",
+        caliber: "KG-09 Мануфактура",
+        reserve: "72 часа",
+        water: "50 м (5 ATM)",
+        caseSize: "40 мм"
+      },
+      {
+        id: "meridian-gmt",
+        name: "Meridian GMT",
+        cat: "chrono",
+        catLabel: "Хронографы",
+        price: 430000,
+        desc: "Индикация второго часового пояса и контрастные стрелки с люминофором.",
+        caliber: "KG-02 GMT",
+        reserve: "65 часов",
+        water: "100 м (10 ATM)",
+        caseSize: "40 мм"
+      }
+    ];
+
+    const cart = new Map();
+    let activeWatch = null;
+
+    const grid = document.getElementById("catalogGrid");
+    const watchModal = document.getElementById("watchModal");
+    const cartModal = document.getElementById("cartModal");
+    const checkoutNote = document.getElementById("checkoutNote");
+
+    function formatRub(num) {
+      return Number(num).toLocaleString("ru-RU") + " ₽";
+    }
+
+    function renderCatalog(filter = "all") {
+      const list = filter === "all" ? watches : watches.filter((w) => w.cat === filter);
+      grid.innerHTML = list
+        .map(
+          (w) => `
+          <article class="card">
+            <div>
+              <div class="card-cat">${w.catLabel}</div>
+              <h3 class="card-title">${w.name}</h3>
+              <p class="card-desc">${w.desc}</p>
+            </div>
+            <div class="card-foot">
+              <span class="price">${formatRub(w.price)}</span>
+              <div class="card-actions">
+                <button class="btn-sm ghost" type="button" data-open-watch="${w.id}">Детали</button>
+                <button class="btn-sm gold" type="button" data-add-cart="${w.id}">В заказ</button>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    grid.addEventListener("click", (e) => {
+      const watchBtn = e.target.closest("[data-open-watch]");
+      if (watchBtn) {
+        openWatch(watchBtn.dataset.openWatch);
+        return;
+      }
+      const addBtn = e.target.closest("[data-add-cart]");
+      if (addBtn) {
+        addToCart(addBtn.dataset.addCart);
+      }
+    });
+
+    function setOverlayState(overlay, open, pushHistory = true) {
+      if (open) {
+        document.querySelectorAll(".overlay.open").forEach((el) => {
+          if (el !== overlay) el.classList.remove("open");
+        });
+        overlay.classList.add("open");
+        document.body.classList.add("modal-open");
+        if (pushHistory && (!history.state || !history.state.modalOpen)) {
+          history.pushState({ modalOpen: true }, "");
+        }
+      } else {
+        overlay.classList.remove("open");
+        if (!document.querySelector(".overlay.open")) {
+          document.body.classList.remove("modal-open");
+        }
+      }
+    }
+
+    function openWatch(id) {
+      const item = watches.find((w) => w.id === id);
+      if (!item) return;
+      activeWatch = item;
+      document.getElementById("modalCat").textContent = item.catLabel;
+      document.getElementById("modalTitle").textContent = item.name;
+      document.getElementById("modalDesc").textContent = item.desc;
+      document.getElementById("modalPrice").textContent = formatRub(item.price);
+      document.getElementById("modalSpecs").innerHTML = `
+        <li><strong>Механизм:</strong> ${item.caliber}</li>
+        <li><strong>Запас хода:</strong> ${item.reserve}</li>
+        <li><strong>Водозащита:</strong> ${item.water}</li>
+        <li><strong>Диаметр корпуса:</strong> ${item.caseSize}</li>
+      `;
+      setOverlayState(watchModal, true);
+    }
+
+    function addToCart(id) {
+      const item = watches.find((w) => w.id === id);
+      if (!item) return;
+      cart.set(id, (cart.get(id) || 0) + 1);
+      checkoutNote.style.display = "none";
+      updateCartUI();
+    }
+
+    function removeFromCart(id) {
+      cart.delete(id);
+      updateCartUI();
+    }
+
+    document.getElementById("cartItems").addEventListener("click", (e) => {
+      const rmBtn = e.target.closest("[data-remove-cart]");
+      if (rmBtn) {
+        removeFromCart(rmBtn.dataset.removeCart);
+      }
+    });
+
+    function updateCartUI() {
+      let totalCount = 0;
+      let totalSum = 0;
+      const rows = [];
+
+      cart.forEach((qty, id) => {
+        const item = watches.find((w) => w.id === id);
+        if (!item) return;
+        totalCount += qty;
+        totalSum += item.price * qty;
+        rows.push(`
+          <div class="cart-item">
+            <div>
+              <div><strong>${item.name}</strong> × ${qty}</div>
+              <div class="card-desc">${formatRub(item.price * qty)}</div>
+            </div>
+            <button class="btn-sm ghost" type="button" data-remove-cart="${id}">Убрать</button>
+          </div>
+        `);
+      });
+
+      document.getElementById("cartCount").textContent = totalCount;
+      document.getElementById("cartTotal").textContent = formatRub(totalSum);
+      document.getElementById("cartItems").innerHTML =
+        rows.length > 0 ? rows.join("") : '<p class="card-desc">Список резерва пока пуст.</p>';
+    }
+
+    document.getElementById("filters").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderCatalog(btn.dataset.cat);
+    });
+
+    document.getElementById("featuredBtn").addEventListener("click", () => openWatch("chronograph-gt"));
+    document.getElementById("modalAddBtn").addEventListener("click", () => {
+      if (activeWatch) addToCart(activeWatch.id);
+    });
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      updateCartUI();
+      setOverlayState(cartModal, true);
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      setOverlayState(watchModal, false, false);
+    });
+    document.getElementById("closeCartBtn").addEventListener("click", () => {
+      setOverlayState(cartModal, false, false);
+    });
+
+    [watchModal, cartModal].forEach((overlay) => {
+      overlay.addEventListener("click", (e) => {
+        if (e.target === overlay) setOverlayState(overlay, false, false);
+      });
+    });
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      if (cart.size === 0) return;
+      checkoutNote.style.display = "block";
+    });
+
+    window.addEventListener("popstate", () => {
+      const openOverlay = document.querySelector(".overlay.open");
+      if (openOverlay) {
+        setOverlayState(openOverlay, false, false);
+      }
+    });
+
+    const secHand = document.getElementById("secondHand");
+    const minHand = document.getElementById("minuteHand");
+    const hrHand = document.getElementById("hourHand");
+
+    function updateClock() {
+      const now = new Date();
+      const sec = now.getSeconds() + now.getMilliseconds() / 1000;
+      const min = now.getMinutes() + sec / 60;
+      const hr = (now.getHours() % 12) + min / 60;
+
+      secHand.style.transform = "rotate(" + (sec * 6) + "deg)";
+      minHand.style.transform = "rotate(" + (min * 6) + "deg)";
+      hrHand.style.transform = "rotate(" + (hr * 30) + "deg)";
+    }
+
+    renderCatalog();
+    updateClock();
+    setInterval(updateClock, 100);
+  </script>
+</body>
+</html>
